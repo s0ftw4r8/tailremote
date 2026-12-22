@@ -3,6 +3,26 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Version resolution: -Ptailremote.versionName / -Ptailremote.versionCode override,
+// otherwise fall back to the latest CHANGELOG.md heading (the release source of truth).
+val changelogVersion: String? = rootProject.file("../CHANGELOG.md")
+    .takeIf { it.exists() }
+    ?.readText()
+    ?.let { Regex("""(?m)^##\s+v?(\d+\.\d+\.\d+)""").find(it)?.groupValues?.get(1) }
+
+val appVersionName: String =
+    (providers.gradleProperty("tailremote.versionName").orNull ?: changelogVersion ?: "0.0.0")
+        .removePrefix("v")
+
+val computedVersionCode: Int = Regex("""(\d+)\.(\d+)\.(\d+)""")
+    .find(appVersionName)
+    ?.destructured
+    ?.let { (major, minor, patch) -> major.toInt() * 10000 + minor.toInt() * 100 + patch.toInt() }
+    ?: 1
+
+val appVersionCode: Int =
+    providers.gradleProperty("tailremote.versionCode").orNull?.toIntOrNull() ?: computedVersionCode
+
 android {
     namespace = "com.reddawn.tailremote"
     compileSdk = 35
@@ -11,8 +31,8 @@ android {
         applicationId = "com.reddawn.tailremote"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     buildTypes {

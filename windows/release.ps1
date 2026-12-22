@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('x64')][string]$Architecture='x64',
-    [string]$Version='2.0.0',
+    [string]$Version='',
     [string]$Cache=(Join-Path $env:LOCALAPPDATA 'TailRemoteBuild'),
     [string]$OutputDir=(Join-Path (Split-Path $PSScriptRoot -Parent) 'dist'),
     [string]$SignThumbprint=$env:SIGN_THUMBPRINT,
@@ -10,6 +10,14 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
+if (-not $Version) {
+    $changelog = Join-Path $root 'CHANGELOG.md'
+    if (Test-Path -LiteralPath $changelog) {
+        $m = [regex]::Match((Get-Content -Raw -LiteralPath $changelog), '(?m)^##\s+v?(\d+\.\d+\.\d+)')
+        if ($m.Success) { $Version = $m.Groups[1].Value }
+    }
+    if (-not $Version) { throw 'Could not determine version from CHANGELOG.md; pass -Version explicitly.' }
+}
 
 $signToolPath=$null
 if ($SignThumbprint) {
@@ -175,7 +183,9 @@ else:
         if bad is not None:
             raise RuntimeError(f"ZIP integrity check failed on {bad}")
 '@
-        & $pythonExe @pythonArgs -c $zipScript $bundle $zipPath
+        $zipScriptPath = Join-Path $stage 'make_zip.py'
+        [System.IO.File]::WriteAllText($zipScriptPath, $zipScript, (New-Object System.Text.UTF8Encoding($false)))
+        & $pythonExe @pythonArgs $zipScriptPath $bundle $zipPath
         if ($LASTEXITCODE -ne 0) { throw "Failed to create ZIP archive at $zipPath" }
     } else {
         Compress-Archive -Path $bundle -DestinationPath $zipPath -CompressionLevel Optimal
@@ -261,7 +271,9 @@ with open(dst_path, "wb") as f:
     f.write(header)
     f.write(comp)
 '@
-        & $pythonExe @pythonArgs -c $lzmaScript $bundle $lzmaPath
+        $lzmaScriptPath = Join-Path $stage 'make_payload.py'
+        [System.IO.File]::WriteAllText($lzmaScriptPath, $lzmaScript, (New-Object System.Text.UTF8Encoding($false)))
+        & $pythonExe @pythonArgs $lzmaScriptPath $bundle $lzmaPath
         if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $lzmaPath)) {
             throw "Failed to build and compress solid tar payload with BCJ x86 + LZMA1"
         }

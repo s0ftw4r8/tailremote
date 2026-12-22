@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('x64')][string]$Architecture='x64',
-    [string]$Version='2.0.0',
+    [string]$Version='',
     [string]$Cache=(Join-Path $env:LOCALAPPDATA 'TailRemoteBuild'),
     [switch]$Tests,
     [switch]$UnitTests,
@@ -9,6 +9,14 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
+if (-not $Version) {
+    $changelog = Join-Path $root 'CHANGELOG.md'
+    if (Test-Path -LiteralPath $changelog) {
+        $m = [regex]::Match((Get-Content -Raw -LiteralPath $changelog), '(?m)^##\s+v?(\d+\.\d+\.\d+)')
+        if ($m.Success) { $Version = $m.Groups[1].Value }
+    }
+    if (-not $Version) { throw 'Could not determine version from CHANGELOG.md; pass -Version explicitly.' }
+}
 New-Item -ItemType Directory -Force $Cache | Out-Null
 $Cache=(Resolve-Path $Cache).Path
 
