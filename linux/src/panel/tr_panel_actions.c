@@ -8,6 +8,7 @@ enum {
     TR_CLIP_OP_PEER_URL = 3,
     TR_CLIP_OP_AI_COPY = 4,
     TR_CLIP_OP_AI_TERM = 5,
+    TR_CLIP_OP_DIRECT_TOKEN = 6,
     TR_CLIP_TIMEOUT_MS = 2000,
 };
 
@@ -107,6 +108,8 @@ static void panel_apply_clip_result(tr_wl_panel_t *p, int kind, uint32_t gen,
     } else if (kind == TR_CLIP_OP_DIRECT_URL) {
         p->state.direct_copied_until_ms = now + 1600;
         p->dirty = true;
+    } else if (kind == TR_CLIP_OP_DIRECT_TOKEN) {
+        tr_panel_show_toast(p, "Access token copied", 1600);
     } else if (kind == TR_CLIP_OP_PEER_URL) {
         if (peer_id && peer_id[0]) {
             for (size_t i = 0; i < p->state.peer_count; ++i) {
@@ -243,6 +246,19 @@ void tr_panel_action_copy_direct_url(tr_wl_panel_t *p) {
     pid_t pid = tr_omarchy_copy_text_spawn(p->state.direct_url);
     if (pid > 0) {
         panel_track_clip_copy(p, pid, TR_CLIP_OP_DIRECT_URL, 0, NULL);
+    } else {
+        tr_panel_show_toast(p, "Install wl-clipboard to copy", 2200);
+    }
+}
+
+void tr_panel_action_copy_direct_token(tr_wl_panel_t *p) {
+    if (!p->state.direct_token[0]) {
+        tr_panel_show_toast(p, "No Direct Network token available", 1800);
+        return;
+    }
+    pid_t pid = tr_omarchy_copy_text_spawn(p->state.direct_token);
+    if (pid > 0) {
+        panel_track_clip_copy(p, pid, TR_CLIP_OP_DIRECT_TOKEN, 0, NULL);
     } else {
         tr_panel_show_toast(p, "Install wl-clipboard to copy", 2200);
     }
@@ -608,6 +624,9 @@ void tr_panel_handle_click(tr_wl_panel_t *p, tr_hit_t hit) {
         break;
     case TR_HIT_DIRECT_ROTATE:
         action_rotate_direct_token(p);
+        break;
+    case TR_HIT_DIRECT_TOKEN:
+        tr_panel_action_copy_direct_token(p);
         break;
     case TR_HIT_FOOTER_UPDATE:
         if (p->state.update_available && p->state.update_latest[0]) {

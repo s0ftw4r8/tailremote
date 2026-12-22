@@ -211,7 +211,7 @@ void tr_panel_preferred_size(const tr_panel_state_t *st, int *out_w, int *out_h)
     int w = TR_PANEL_DEFAULT_W;
     int share_h = TR_QR_SIZE + 2 * TR_CARD_PAD;
     if (st && st->share_tab == TR_TAB_DIRECT) {
-        share_h = st->direct_enabled ? (67 + TR_CARD_PAD + TR_QR_SIZE + TR_CARD_PAD) : 72;
+        share_h = st->direct_enabled ? (67 + TR_CARD_PAD + TR_QR_SIZE + TR_CARD_PAD + 16) : 72;
     }
     int peers_y = 80 + share_h + 18 + 24;
     int peers_h = 72;
@@ -270,7 +270,7 @@ void tr_panel_compute_layout(int w, int h, const tr_panel_state_t *st, tr_layout
     double share_h = qr_sz + 2.0 * pad; /* 120px: exact 16px top/bottom/right around 88px QR */
     if (st && st->share_tab == TR_TAB_DIRECT) {
         /* Divider at y + 66.5 (bottom 67.0); QR zone below has exact 16px top/bottom/right around 88px QR */
-        share_h = st->direct_enabled ? (67.0 + pad + qr_sz + pad) : 72.0;
+        share_h = st->direct_enabled ? (67.0 + pad + qr_sz + pad + 16.0) : 72.0;
     }
     l->share_card = (tr_rect_t){ ox + m, share_y, cw, share_h };
 
@@ -322,6 +322,11 @@ void tr_panel_compute_layout(int w, int h, const tr_panel_state_t *st, tr_layout
         l->direct_copy.x + l->direct_copy.w + 8.0,
         l->direct_copy.y,
         34.0, 32.0
+    };
+    l->direct_token = (tr_rect_t){
+        l->share_card.x + pad,
+        l->direct_copy.y + l->direct_copy.h + 5.0,
+        addr_w, 20.0
     };
 
     /* 3. Footer Bar (bottom 44px) */
@@ -486,6 +491,10 @@ tr_hit_t tr_panel_hit_test(const tr_layout_t *l, const tr_panel_state_t *st,
             }
             if (st->direct_qr_valid && rect_contains(l->direct_qr, x, y)) {
                 h.kind = TR_HIT_DIRECT_QR;
+                return h;
+            }
+            if (st->direct_token[0] && rect_contains(l->direct_token, x, y)) {
+                h.kind = TR_HIT_DIRECT_TOKEN;
                 return h;
             }
         }

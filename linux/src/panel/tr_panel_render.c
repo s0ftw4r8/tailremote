@@ -291,6 +291,26 @@ void tr_panel_render(const tr_gfx_t *g, cairo_t *cr, double scale_x, double scal
                 tr_panel_draw_qr_badge(g, cr, l->direct_qr, st->direct_qr_buf, st->direct_qr_valid,
                                        hovered.kind == TR_HIT_DIRECT_QR, pal);
             }
+
+            /* Access token (click to copy) */
+            if (st->direct_token[0]) {
+                bool tok_hot = (hovered.kind == TR_HIT_DIRECT_TOKEN);
+                tr_panel_fill_stroke_rounded_rect(g, cr, l->direct_token.x, l->direct_token.y,
+                                                  l->direct_token.w, l->direct_token.h, 6.0,
+                                                  tok_hot ? pal->hover : tr_panel_rgba_with_alpha(pal->fg, 0.04),
+                                                  tok_hot ? pal->border_strong : pal->border, 1.0);
+                const char *tok_caption = "Access token";
+                double cap_w = 0.0, cap_h = 0.0;
+                tr_panel_measure_text(g, cr, tok_caption, &f_sub, l->direct_token.w, &cap_w, &cap_h);
+                tr_panel_draw_text_box(g, cr, tok_caption, l->direct_token.x + 8.0, l->direct_token.y,
+                                       cap_w + 4.0, l->direct_token.h, &f_sub, pal->fg_muted);
+                double tok_x = l->direct_token.x + 8.0 + cap_w + 6.0;
+                double tok_w = l->direct_token.x + l->direct_token.w - 8.0 - tok_x;
+                if (tok_w < 0.0) tok_w = 0.0;
+                tr_panel_draw_text_box(g, cr, st->direct_token, tok_x, l->direct_token.y,
+                                       tok_w, l->direct_token.h, &f_mono,
+                                       tok_hot ? pal->fg : pal->fg_secondary);
+            }
         }
     }
 

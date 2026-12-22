@@ -74,6 +74,7 @@ extension AppLanguage {
     direct.title
     direct.active
     direct.inactive
+    direct.token
     direct.rotateHelp
     direct.portTooltip
     direct.portTitle
@@ -148,6 +149,7 @@ extension AppLanguage {
         Direct Network
         All interfaces active · choose an address to share
         Also allow Wi-Fi, EasyTier, NetBird, or WireGuard
+        Access token
         Reset access token and sign out existing browsers
         Click to change port
         Direct Network Port
@@ -220,6 +222,7 @@ extension AppLanguage {
         直连网络
         所有网络已就绪 · 选择要共享的地址
         同时支持 Wi-Fi、EasyTier、NetBird 或 WireGuard
+        访问令牌
         重置访问口令并断开已连接的浏览器
         点击修改端口
         直连网络端口
@@ -292,6 +295,7 @@ extension AppLanguage {
         直連網路
         所有介面已啟用 · 選擇要分享的位址
         同時支援 Wi-Fi、EasyTier、NetBird 或 WireGuard
+        存取權杖
         重設存取權杖並登出現有瀏覽器
         點擊變更連接埠
         直連網路連接埠
@@ -364,6 +368,7 @@ extension AppLanguage {
         ダイレクト接続
         全インターフェース有効 · 共有するアドレスを選択
         Wi-Fi、EasyTier、NetBird、WireGuard にも対応
+        アクセストークン
         アクセストークンをリセットし、接続中のブラウザを切断
         クリックしてポートを変更
         ダイレクト接続ポート
@@ -436,6 +441,7 @@ extension AppLanguage {
         직접 연결
         모든 네트워크 활성 · 공유할 주소 선택
         Wi-Fi, EasyTier, NetBird, WireGuard 연결도 허용
+        액세스 토큰
         액세스 토큰 재설정 및 기존 브라우저 로그아웃
         클릭하여 포트 변경
         직접 연결 포트
@@ -508,6 +514,7 @@ extension AppLanguage {
         Direktnetzwerk
         Alle Schnittstellen aktiv · Adresse zum Teilen wählen
         Auch WLAN, EasyTier, NetBird oder WireGuard zulassen
+        Zugriffstoken
         Zugriffstoken zurücksetzen und aktive Browser abmelden
         Zum Ändern des Ports klicken
         Direktnetzwerk-Port
@@ -580,6 +587,7 @@ extension AppLanguage {
         Réseau direct
         Toutes les interfaces actives · choisissez une adresse
         Autoriser aussi Wi-Fi, EasyTier, NetBird ou WireGuard
+        Jeton d’accès
         Réinitialiser le jeton et déconnecter les navigateurs
         Cliquer pour modifier le port
         Port du réseau direct
@@ -652,6 +660,7 @@ extension AppLanguage {
         Red directa
         Todas las interfaces activas · elige una dirección
         Permitir también Wi-Fi, EasyTier, NetBird o WireGuard
+        Token de acceso
         Restablecer token y cerrar sesiones activas
         Haz clic para cambiar el puerto
         Puerto de red directa
@@ -724,6 +733,7 @@ extension AppLanguage {
         Rede direta
         Todas as interfaces ativas · escolha um endereço
         Permitir também Wi-Fi, EasyTier, NetBird ou WireGuard
+        Token de acesso
         Redefinir token de acesso e desconectar navegadores
         Clique para alterar a porta
         Porta de rede direta

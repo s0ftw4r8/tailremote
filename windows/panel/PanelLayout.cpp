@@ -99,7 +99,7 @@ float desiredCardHeight() {
         return (isTailscaleHttpsRequired() || isTailscaleUnexpectedError()) ? 114.0f : 72.0f;
     }
     if (model.directEnabled)
-        return model.directError.empty() ? 182.0f : 224.0f;
+        return model.directError.empty() ? 196.0f : 238.0f;
     return model.directError.empty() ? 72.0f : 114.0f;
 }
 
@@ -243,6 +243,7 @@ void layout() {
     putScrollable(NoInterface, 36, cardTop + 92 + dirErrShift, std::min(260, width - 160), 20);
     putScrollable(DirCopyBtn, 36, cardTop + 127 + dirErrShift, 116, 30);
     putScrollable(DirResetBtn, 160, cardTop + 127 + dirErrShift, 34, 30);
+    putScrollable(DirToken, 36, cardTop + 162 + dirErrShift, std::max(80, width - 172), 18);
     putScrollable(DirQrBtn, width - 36 - 88, cardTop + 78 + dirErrShift, 88, 88);
 
     layoutDevices();
@@ -427,6 +428,7 @@ void render(bool forceLayout) {
     set(DirectSubtitle, sub);
     set(DirCopyAiBtn, T(dirAiCopied ? tv::i18n::Key::AiCopiedBtn : tv::i18n::Key::AiCopyBtn));
     set(DirCopyBtn, T(directCopied ? tv::i18n::Key::BtnCopied : tv::i18n::Key::BtnCopyLink));
+    set(DirToken, model.directToken);
     if (dirAiCopied != c.dirAiCopied) {
         c.dirAiCopied = dirAiCopied;
         needLayout = true;
@@ -463,6 +465,7 @@ void render(bool forceLayout) {
     showIfChanged(NoInterface, showExpanded && model.directAddresses.empty());
     showIfChanged(DirCopyBtn, showExpanded);
     showIfChanged(DirResetBtn, showExpanded);
+    showIfChanged(DirToken, showExpanded && !model.directToken.empty());
     showIfChanged(DirQrBtn, showExpanded && directQr.has_value());
 
     enableIfChanged(DirToggle, model.reachable);
@@ -470,6 +473,7 @@ void render(bool forceLayout) {
     enableIfChanged(DirPortPill, model.reachable);
     enableIfChanged(DirCopyBtn, showExpanded && !share.empty());
     enableIfChanged(DirResetBtn, showExpanded && model.reachable);
+    enableIfChanged(DirToken, showExpanded && !model.directToken.empty());
     enableIfChanged(DirQrBtn, showExpanded && directQr.has_value());
 
     if (model.directEnabled != c.directEnabled) {

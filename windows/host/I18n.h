@@ -138,6 +138,7 @@ enum class Key {
     VddFailedBodyFmt, // "Could not set up virtual display: {error}"
     AiDirectFailed,
     AiTailscaleFailed,
+    DirectTokenLabel,
 
     Count
 };

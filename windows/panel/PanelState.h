@@ -37,7 +37,7 @@ extern float currentCardH, targetCardH;
 extern float toggleAnim;
 extern bool userResized;
 extern LARGE_INTEGER animLastQpc, animQpcFreq;
-extern bool tsCopied, directCopied, tsAiCopied, dirAiCopied;
+extern bool tsCopied, directCopied, tsAiCopied, dirAiCopied, dirTokenCopied;
 extern bool hasFetched;
 extern std::optional<bool> pending;
 extern bool discovering, stalePeers;

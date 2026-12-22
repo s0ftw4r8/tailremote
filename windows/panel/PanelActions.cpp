@@ -227,6 +227,8 @@ void copyTextToClipboard(const std::wstring &text, UINT timerId, UINT durationMs
                         tsAiCopied = true;
                     if (timerId == 13)
                         dirAiCopied = true;
+                    if (timerId == 15)
+                        dirTokenCopied = true;
                     if (timerId) {
                         SetTimer(window, timerId, durationMs, nullptr);
                         render();
@@ -609,6 +611,11 @@ void activate(int id) {
     }
     case DirCopyBtn: {
         copyTextToClipboard(currentDirectShareUrl(), 4);
+        return;
+    }
+    case DirToken: {
+        if (!model.directToken.empty())
+            copyTextToClipboard(model.directToken, 15);
         return;
     }
     case DirResetBtn: {

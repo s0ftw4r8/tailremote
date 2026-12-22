@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TailRemote</string>
+    <string name="tagline">Удалённый рабочий стол для ваших устройств</string>
+    <string name="connect_title">Подключиться к компьютеру</string>
+    <string name="url_label">Ссылка или адрес компьютера</string>
+    <string name="url_hint">http://192.168.1.10:7444/t/…</string>
+    <string name="connect_action">Подключиться</string>
+    <string name="scan_action">Сканировать QR-код</string>
+    <string name="recent_title">Недавние подключения</string>
+    <string name="recent_empty">Пока нет недавних подключений</string>
+    <string name="recent_remove">Удалить</string>
+    <string name="recent_removed">Удалено из недавних подключений</string>
+    <string name="help_text">Откройте TailRemote на компьютере, выберите LAN / VPN (Direct Network), затем отсканируйте QR-код или скопируйте ссылку.</string>
+    <string name="error_invalid_url">Введите корректный адрес TailRemote.</string>
+    <string name="error_camera_permission">Для сканирования QR-кодов нужно разрешение на использование камеры.</string>
+    <string name="error_scan_failed">Не удалось распознать QR-код.</string>
+    <string name="viewer_loading">Загрузка…</string>
+    <string name="viewer_error_title">Не удалось подключиться</string>
+    <string name="viewer_error_body">Проверьте, что компьютер доступен по сети и что включён Direct Network или Tailscale.</string>
+    <string name="viewer_retry">Повторить</string>
+    <string name="viewer_back">Назад</string>
+    <string name="viewer_exit">Выйти</string>
+    <string name="qr_prompt">Поместите QR-код TailRemote в рамку</string>
+    <string name="qr_cancel">Отмена</string>
+</resources>

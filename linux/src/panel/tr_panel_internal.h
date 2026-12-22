@@ -184,6 +184,7 @@ void tr_panel_poll_autostart_result(tr_wl_panel_t *p);
 void tr_panel_cleanup_autostart(tr_wl_panel_t *p);
 void tr_panel_action_copy_url(tr_wl_panel_t *p);
 void tr_panel_action_copy_direct_url(tr_wl_panel_t *p);
+void tr_panel_action_copy_direct_token(tr_wl_panel_t *p);
 void tr_panel_relayout(tr_wl_panel_t *p);
 void tr_panel_sync_size_limits(tr_wl_panel_t *p);
 void tr_panel_action_commit_port_edit(tr_wl_panel_t *p);

@@ -224,6 +224,7 @@ typedef enum {
     TR_HIT_DIRECT_COPY,
     TR_HIT_DIRECT_ROTATE,
     TR_HIT_DIRECT_QR,
+    TR_HIT_DIRECT_TOKEN,
     TR_HIT_FOOTER_VERSION,
     TR_HIT_FOOTER_UPDATE,
     TR_HIT_LAUNCH_LOGIN,
@@ -265,6 +266,7 @@ typedef struct {
     tr_rect_t direct_addr;
     tr_rect_t direct_copy;
     tr_rect_t direct_rotate;
+    tr_rect_t direct_token;
     tr_rect_t direct_qr;
 
     double peers_title_y;

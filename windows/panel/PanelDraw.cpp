@@ -75,6 +75,13 @@ static void drawControl(int id) {
                         sw, st.Get());
         rt->DrawLine(D2D1::Point2F(cx, cy + pxf(2.0f)), D2D1::Point2F(cx + pxf(3.4f), cy - pxf(1.6f)), br.Get(),
                         sw, st.Get());
+    } else if (id == DirToken) {
+        const auto label = T(tv::i18n::Key::DirectTokenLabel);
+        const float labelW = measureTextWidth(label, fmtSmall.Get());
+        drawText(label, fmtSmall.Get(), 0.0f, 0.0f, labelW + pxf(4.0f), float(bh), muted);
+        drawText(controls[DirToken].text, fmtMono.Get(), labelW + pxf(8.0f), 0.0f,
+                 std::max(0.0f, float(bw) - labelW - pxf(8.0f)), float(bh),
+                 dirTokenCopied ? goodText : hot ? accent : ink);
     } else if (id == TsOpenConsole) {
         COLORREF fill = pressed ? (darkMode ? RGB(48, 64, 92) : RGB(220, 232, 255))
                         : hot   ? (darkMode ? RGB(44, 58, 82) : RGB(228, 238, 255))
@@ -595,7 +602,7 @@ void paint() {
                                             pxf(82 + cardH)-scrollY), D2D1_ANTIALIAS_MODE_ALIASED);
         for (int id : {HostLabel, HintLabel, Copy, QR, TsOpenConsole, TsCopyAiBtn, DirectTitle, DirToggle,
                        DirectSubtitle, DirCopyAiBtn, DirPortPill, DirAddrCombo, NoInterface, DirCopyBtn, DirResetBtn,
-                       DirQrBtn})
+                       DirToken, DirQrBtn})
             drawControl(id);
         rt->PopAxisAlignedClip();
         drawControl(PeersTitle);

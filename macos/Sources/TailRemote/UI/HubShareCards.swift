@@ -435,6 +435,9 @@ final class DirectShareCard: NSObject {
     private let interfaceChevron = HubTheme.makeSymbolView("chevron.up.down", size: 10, weight: .semibold, tint: .secondaryLabelColor)
     private let copyButton = ModernButton(variant: .primary, compact: false)
     private let rotateButton = ModernButton(variant: .icon, compact: false, leadingSymbol: "arrow.clockwise")
+    private let tokenRow = HubTheme.makeStack(orientation: .horizontal, alignment: .centerY, spacing: 8)
+    private let tokenCaptionLabel = HubTheme.makeLabel("", size: 11.5, weight: .medium, color: .secondaryLabelColor)
+    private let tokenValueLabel = HubTheme.makeLabel("", size: 12, weight: .medium, monospaced: true)
     private let aiCopyButton = ModernButton(variant: .secondary, compact: true, title: AppLanguage.shared.t("ai.copy"))
     private let aiRow = HubTheme.makeStack(orientation: .horizontal, alignment: .centerY, spacing: 8)
     private var qrBadge = QRCodeBadge()
@@ -524,6 +527,12 @@ final class DirectShareCard: NSObject {
 
         expandedStack.addArrangedSubview(HubTheme.makeDivider(alpha: 0.45))
         expandedStack.addArrangedSubview(bodyRow)
+        tokenValueLabel.isSelectable = true
+        tokenValueLabel.lineBreakMode = .byTruncatingMiddle
+        tokenRow.addArrangedSubview(tokenCaptionLabel)
+        tokenRow.addArrangedSubview(tokenValueLabel)
+        tokenRow.addArrangedSubview(HubTheme.makeSpacer(priority: .init(1)))
+        expandedStack.addArrangedSubview(tokenRow)
 
         aiRow.addArrangedSubview(aiCopyButton)
         aiRow.addArrangedSubview(HubTheme.makeSpacer(priority: .init(1)))
@@ -589,6 +598,10 @@ final class DirectShareCard: NSObject {
         rotateButton.toolTip = rotateHelp
         rotateButton.customAccessibilityLabel = rotateHelp
         qrBadge.update(url: state.directQRURL)
+        tokenCaptionLabel.stringValue = lang.t("direct.token")
+        tokenValueLabel.stringValue = state.directToken
+        tokenValueLabel.toolTip = state.directToken.isEmpty ? nil : state.directToken
+        tokenRow.isHidden = state.directToken.isEmpty
     }
 
     @objc private func switchToggled(_ sender: NSSwitch) {
